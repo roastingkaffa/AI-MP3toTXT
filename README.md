@@ -1,2 +1,117 @@
-# AI-MP3toTXT
-Five models are used for different recognition and transcription. Different models have different accuracy and execution times.
+# MP3轉文字GUI工具
+
+這是一個使用Python開發的圖形化界面程式，可以將MP3音檔轉換為文字並保存為TXT檔案。
+
+## 功能特色
+
+- 🎵 支持MP3格式音檔
+- 📝 自動語音轉文字
+- 💾 保存為TXT檔案
+- 🖥️ 友好的圖形化界面
+- 🔄 即時進度顯示
+- 🌐 支持中文語音識別
+
+## 安裝需求
+
+### 系統需求
+- Python 3.6 或更高版本
+- Windows 7/8/10/11
+- 網路連接（語音識別需要）
+
+### Python依賴包
+程式需要以下Python套件：
+
+```
+SpeechRecognition==3.10.0
+pydub==0.25.1
+tkinter (Python內建)
+pyaudio==0.2.11
+```
+
+### 安裝步驟
+
+1. **安裝Python依賴包**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+2. **安裝FFmpeg（用於音檔處理）**
+   - 下載FFmpeg：https://ffmpeg.org/download.html
+   - 解壓並將ffmpeg.exe所在目錄加入系統PATH環境變數
+   
+   或者使用chocolatey安裝：
+   ```bash
+   choco install ffmpeg
+   ```
+
+## 使用方法
+
+### 啟動程式
+```bash
+python mp3_to_text_gui.py
+```
+
+### 操作步驟
+
+1. **選擇MP3檔案**
+   - 點擊「瀏覽」按鈕
+   - 選擇要轉換的MP3檔案
+
+2. **開始轉錄**
+   - 點擊「開始轉錄」按鈕
+   - 等待轉換完成（會顯示進度）
+
+3. **保存結果**
+   - 轉換完成後，文字會顯示在文字區域
+   - 點擊「保存為TXT檔案」按鈕
+   - 選擇保存位置和檔名
+
+## 注意事項
+
+### 音檔品質要求
+- 建議使用清晰的語音錄音
+- 避免背景噪音過大的音檔
+- 語速適中效果更好
+
+### 語言支持
+- 目前主要支持繁體中文語音識別
+- 需要網路連接使用Google語音識別服務
+
+### 檔案格式
+- 輸入：MP3格式
+- 輸出：UTF-8編碼的TXT檔案
+
+## 常見問題
+
+### Q: 轉換失敗怎麼辦？
+A: 
+1. 檢查網路連接是否正常
+2. 確認音檔品質是否清晰
+3. 重新嘗試轉換
+
+### Q: 識別準確率不高？
+A: 
+1. 使用品質較好的音檔
+2. 確保語音清晰，語速適中
+3. 避免背景噪音
+
+### Q: 無法安裝依賴包？
+A: 
+1. 確認Python版本正確
+2. 使用管理員權限執行命令
+3. 嘗試使用國內pip源
+
+## 技術架構
+
+- **GUI框架**: tkinter
+- **語音識別**: Google Web Speech API
+- **音檔處理**: pydub + FFmpeg
+- **多線程**: threading（避免界面凍結）
+
+## 版本資訊
+
+- 版本：1.0.0
+- 開發日期：2025年
+- 支援系統：Windows
+
+## 授權條款
